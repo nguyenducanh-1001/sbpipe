@@ -1,0 +1,88 @@
+== Nen tang ==
+uname -r : 7.0.0-44-generic
+nproc    : 4
+Thu Dec 17 07:46:13 AM +07 2026
+make -C /lib/modules/7.0.0-44-generic/build M=/home/adam/sbpipe clean
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-44-generic'
+make[2]: Entering directory '/home/adam/sbpipe'
+  CLEAN   Module.symvers
+make[2]: Leaving directory '/home/adam/sbpipe'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-44-generic'
+make -C /lib/modules/7.0.0-44-generic/build M=/home/adam/sbpipe modules
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-44-generic'
+make[2]: Entering directory '/home/adam/sbpipe'
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: x86_64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+  You are using:           gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+  CC [M]  sbpipe.o
+  MODPOST Module.symvers
+  CC [M]  sbpipe.mod.o
+  CC [M]  .module-common.o
+  LD [M]  sbpipe.ko
+  BTF [M] sbpipe.ko
+Skipping BTF generation for sbpipe.ko due to unavailability of vmlinux
+make[2]: Leaving directory '/home/adam/sbpipe'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-44-generic'
+crw-rw-rw- 1 root root 239, 0 Dec 17 07:46 /dev/sbpipe0
+crw-rw-rw- 1 root root 239, 1 Dec 17 07:46 /dev/sbpipe1
+239 sbpipe
+[T01] lseek() -> ESPIPE (capacity=4096, cpus=4)
+[T01] PASS
+[T02] read co du lieu: FIFO, xoa khoi buffer, wrap-around (capacity=4096, cpus=4)
+    202 vong ghi/doc 61B qua ring capacity=4096
+[T02] PASS
+[T03] write con cho: luu toi da, tra so byte da luu (capacity=4096, cpus=4)
+    write(5096) = 4096 (cap=4096)
+    con 10 byte trong, write(100) = 10
+[T03] PASS
+[T08] O_NONBLOCK -> EAGAIN (read rong / write day) (capacity=4096, cpus=4)
+[T08] PASS
+[T10] con tro user sai -> EFAULT, buffer khong doi (capacity=4096, cpus=4)
+    sau cac lenh EFAULT, doc lai duoc 30 byte (mong doi 30)
+[T10] PASS
+[T11] poll(): POLLIN/POLLOUT dung + danh thuc poll (capacity=4096, cpus=4)
+[T11] PASS
+[T14] hai thiet bi doc lap (capacity=4096, cpus=4)
+[T14] PASS
+[T04] read ngu khi buffer rong, con writer (capacity=4096, cpus=4)
+[T04] PASS
+[T05] read tra 0 khi het writer (capacity=4096, cpus=4)
+    reader dang ngu duoc danh thuc khi writer cuoi dong: ret=0
+[T05] PASS
+[T06] write ngu khi buffer day (capacity=4096, cpus=4)
+    writer dang ngu duoc danh thuc sau khi reader giai phong cho: ret=64
+[T06] PASS
+[T09] signal khi dang ngu -> EINTR (-ERESTARTSYS) (capacity=4096, cpus=4)
+    read bi signal: ret=-1 errno=4 (EINTR=4)
+    write bi signal: ret=-1 errno=4 (EINTR=4)
+[T09] PASS
+[T07] write <=64B nguyen tu (4W + 2R, du lieu tu kiem chung) (capacity=4096, cpus=4)
+    4 writer x 20000 khoi 64B, 2 reader: mixed=0 bad=0 write_err=0
+    writer 0: doc duoc 20000/20000 khoi
+    writer 1: doc duoc 20000/20000 khoi
+    writer 2: doc duoc 20000/20000 khoi
+    writer 3: doc duoc 20000/20000 khoi
+[T07] PASS
+[T16] stress 4 writer + 4 reader, ban ghi 32B tu kiem chung (capacity=4096, cpus=4)
+    thoi gian chay: 60 giay
+    t= 10s  da ghi=15282915  da doc=15282915
+    t= 20s  da ghi=30980510  da doc=30980472
+    t= 30s  da ghi=46341333  da doc=46341205
+    t= 40s  da ghi=62050824  da doc=62050693
+    t= 50s  da ghi=77767791  da doc=77767661
+    t= 60s  da ghi=93806997  da doc=93806885
+    writer 0: ghi=26001680  doc-duoc=26001680  mat=0
+    writer 1: ghi=20991777  doc-duoc=20991777  mat=0
+    writer 2: ghi=25770961  doc-duoc=25770961  mat=0
+    writer 3: ghi=21042875  doc-duoc=21042875  mat=0
+    tong ghi=93807293  tong doc=93807293  (1562655 ban ghi/s, 47.7 MB/s, 60.0s)
+    mat=0  doc-hai-lan=0  tron/hong=0  sai-do-dai=0  phantom=0  loi-read=0  loi-write=0
+[T16] PASS
+[T12] rmmod khi con file mo
+rmmod: ERROR: Module sbpipe is in use
+[T12] PASS
+[T13] go sach sau rmmod
+[T13] PASS
+[T15] dmesg khong co oops/BUG/WARNING
+[T15] PASS
+TONG KET: TAT CA DAT

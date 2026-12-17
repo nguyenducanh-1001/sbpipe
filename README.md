@@ -16,7 +16,8 @@ sbpipe/
 │   ├── common.h    hàm dùng chung (drain, fill, thread, watchdog 30s)
 │   ├── t01..t11.c, t14.c, t16.c   test C (pthread)
 │   └── t12.sh, t13.sh, t15.sh     test shell (rmmod, gỡ sạch, dmesg)
-└── logs/           log chạy test (run_all.sh tạo)
+├── logs/           log chạy test (run_all.sh tạo)
+└── README.md
 ```
 
 ## Biên dịch và nạp module
@@ -34,6 +35,7 @@ sudo rmmod sbpipe
 Toàn bộ (build, nạp module, T01–T16, T12, T13, T15, rmmod):
 
 ```bash
+chmod +x run_all.sh
 sudo ./run_all.sh 2>&1 | tee logs/run_final.txt; echo "exit=${PIPESTATUS[0]}"
 STRESS_SECS=10 sudo ./run_all.sh       # rút ngắn T16 khi chạy thử (mặc định: 60s)
 ```
