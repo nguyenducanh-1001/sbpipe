@@ -1,0 +1,17 @@
+*.ko
+*.o
+*.mod
+*.mod.c
+*.mod.o
+.*.cmd
+.tmp_versions/
+modules.order
+Module.symvers
+
+tests/bin/
+
+*~
+*.swp
+.vscode/
+.idea/
+.DS_Store
